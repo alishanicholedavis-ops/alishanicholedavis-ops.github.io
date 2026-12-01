@@ -1,0 +1,136 @@
+/* Tutorial 3: Use block and floating elements */
+main,
+footer {
+    display: block;
+    clear: both;
+}
+
+/* Tutorial 3: Create a floated layout */
+.contact-checklist {
+    float: right;
+    width: 32%;
+    margin: 0 0 20px 30px;
+    box-sizing: border-box;
+}
+
+/* Tutorial 3: Create a grid layout */
+.rescue-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 30px;
+}
+
+
+/* Tutorial 3: Use relative positioning */
+nav.horizontal {
+    position: relative;
+}
+
+/* Tutorial 3: Use absolute positioning */
+/* The skip link appears above the navigation when reached by keyboard. */
+.skip-link {
+    position: absolute;
+    top: 10px;
+    left: -10000px;
+    z-index: 1;
+}
+
+.skip-link:focus {
+    left: 20px;
+}
+
+/* Tutorial 3: Handle overflow */
+.rescue-card {
+    min-width: 0;
+    overflow: auto;
+}
+
+/* Tutorial 5: Use flex/flexbox for responsive layout */
+nav.horizontal > ul {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+}
+
+nav.horizontal > ul > li {
+    flex: 0 1 auto;
+    margin: 0 5px;
+}
+
+/* Tutorial 5: Include a pulldown menu (optional) */
+/* Based on the navicon menu in html05/tutorial/tf_styles3.css. */
+a#navicon {
+    display: none;
+    padding: 10px 20px;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: left;
+}
+
+/* Tutorial 5: Implement responsive design with @media */
+@media only screen and (max-width: 768px) {
+    .rescue-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-overview > section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contact-checklist {
+        order: 1;
+        float: none;
+        width: 100%;
+        margin: 20px 0 0;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .subtitle {
+        font-size: 20px;
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    footer {
+        font-size: 0.63em;
+        padding: 14px;
+    }
+
+    a#navicon {
+        display: inline-block;
+    }
+
+    nav.horizontal > ul {
+        display: none;
+    }
+
+    /* Hover matches the tutorial; focus-within also supports keyboard use. */
+    a#navicon:hover + ul,
+    nav.horizontal > ul:hover,
+    nav.horizontal:focus-within > ul {
+        display: block;
+    }
+
+    nav.horizontal > ul > li {
+        width: 100%;
+        margin: 0;
+        text-align: left;
+    }
+
+    nav.horizontal > ul > li.nav-logo {
+        display: none;
+    }
+}

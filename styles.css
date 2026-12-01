@@ -1,0 +1,184 @@
+/* Tutorial 2: Set the font family */
+html {
+    font-family: Verdana, Geneva, Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    color: #272524;
+    background-color: #f7f0e5;
+    line-height: 1.5;
+}
+
+/* Tutorial 2: Format lists */
+nav ul {
+    list-style-type: none;
+    margin: auto;
+    padding: 0;
+}
+nav ul li {
+    display: block;
+}   
+nav img {
+    display: block;
+    width: 100px;
+    height: auto;
+    
+}
+
+/* Tutorial 2: Format backgrounds */
+.hero{
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-green {
+    background-image: url("images/hero-bg-green.svg");
+}
+
+.hero-orange {
+    background-image: url("images/hero-bg-orange.svg");
+}
+
+.light-bg {
+    background-color: #f7f0e5;
+}   
+.drk-bg {
+    background-color: #28513e;
+    color: #f7f0e5;
+}
+.rescue-card {
+    background-color: rgba(118, 159, 91, 0.1);
+    border: 1px solid #ccc;
+    padding: 20px;
+}
+
+.rescue-button {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid #ccc;
+    background-color: rgba(118, 159, 91, 0.1);
+    color: #272524;
+    font-family: inherit;
+    font-size: 1em;
+}
+
+.contact-checklist {
+    background-color: rgba(214, 100, 62, 0.6);
+    color: #fff;
+    border: 1px solid rgba(39, 37, 36, 0.35);
+    padding: 20px;
+}
+
+/* Tutorial 2: Format text */
+h1, h2, h3, h4, h5, h6 {
+    font-family: espiritu, sans-serif;
+}
+
+.hero h1{
+    color: #f7f0e5;
+    font-size: 58px;
+    text-align: left;
+    text-shadow: 2px 2px 4px rgba(39, 37, 36, 0.5);
+    margin: 0;
+}
+.subtitle{
+    color: #272524;
+    font-size: 24px;
+    text-align: left;
+   margin: 0;
+}
+.hero > .subtitle {
+    color: #f7f0e5;
+}
+.section-heading{
+  
+    font-size: 32px;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.drk-bg .section-heading {
+    color: #f7f0e5;
+}
+.light-bg .section-heading {
+    color: #272524;
+}   
+/* Tutorial 2: Use pseudo-classes and pseudo-elements */
+/* Clear the floated checklist before the next home-page section. */
+.home-overview::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+footer p:first-child {
+    font-weight: bold;
+}
+
+a:focus {
+    outline: 3px solid #335e4a;
+    outline-offset: 3px;
+}
+
+/* Tutorial 2: Use contextual and attribute selectors */
+nav.horizontal > ul > li > a {
+    display: block;
+    padding: 10px;
+}
+
+nav a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.contact-checklist > h3 {
+    margin-top: 0;
+}
+
+.hero {
+    padding: 0 20px;
+}
+
+footer {
+    padding: 20px;
+    color: #333;
+    background-color: #f7f0e5;
+    font-size: 0.9em;
+}
+
+footer p {
+    text-align: center;
+}
+
+nav .skip-link {
+    padding: 10px;
+    background-color: #f7f0e5;
+    border: 2px solid #335e4a;
+}
+
+/* Tutorial 2: Use pseudo-classes for hypertext links */
+a:link {
+    color: #272524;
+     text-decoration: none
+}
+
+a:visited {
+    color: #272524;
+     text-decoration: none
+}
+
+a:hover,
+a:active {
+    color: #142c21;
+    text-decoration: none;
+}
+
+nav.horizontal > ul > li > a:hover,
+nav.horizontal > ul > li > a:focus {
+    background-color: rgba(118, 159, 91, 0.15);
+}
