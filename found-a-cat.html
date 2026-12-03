@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Alisha Davis">
-    <meta name="description" content="Find cat rescues and community cat resources in Charlotte and surrounding areas.">
+    <meta name="description" content="Learn what to do if you find a lost cat, a litter of kittens, or a community cat in the Charlotte area.">
   
     <!-- Tutorial 1: Link to CSS files -->
     <link rel="stylesheet" href="https://use.typekit.net/uog5zar.css">
@@ -32,27 +32,122 @@
         <h1>Found a Cat?</h1>
         <p class="subtitle">A guide to helping cats in need.</p>
     </div>
-<main id="main-content" class="content" tabindex="-1">
-    <p>You can care about a cat without having the resources to handle everything yourself.</p>
-    <h2 class="section-heading">Determine the cat’s situation:</h2>
-    <p>Is it a potentially lost pet, a community cat, kittens, or an injured cat?</p>
-    <h3 class="section-heading">Immediate concerns:</h3>
-    <p>When urgent professional assistance is needed.</p>
-    
-    <h3 class="section-heading">Check for an owner:</h3>
-    <p>Microchip scanning and local lost-pet reporting resources.</p>
-    <h3 class="section-heading">Understand the options:</h3>
-    <p>Owner reunion, rescue evaluation, temporary care, and TNR.</p>
-    <h3 class="section-heading">Prepare your request:</h3>
-    <p>Location, photographs, observed behavior, and what help you need.</p>
-    <p>State your limitations: Transportation, money, housing, equipment, or ability to handle the cat.</p>
-    <h3 class="section-heading">Next step:</h3>
-    <p><a href="rescues.html">Find a rescue</a>. Contacting an organization does not confirm acceptance.</p>
+<main id="main-content" class="circle-pattern circle-pattern-subtle" tabindex="-1">
+    <div class="content">
+        <div class="found-cat-intro">
+            <div class="found-cat-copy">
+                <h2 class="section-heading">Start with what you see</h2>
+                <p>From a safe distance, check whether the cat appears injured, wears a collar, or has kittens nearby. A photo and the exact location will help if you need to report what you found.</p>
+            </div>
+            <img class="kitten-image" src="images/happy-orange.png" alt="Happy orange kitten">
+        </div>
+        <h2 class="section-heading">Sick, injured, or in immediate danger</h2>
+        <p>In Mecklenburg County, call 311 or 704-336-7600 for Animal Care &amp; Control. Give the exact location and describe what you can see from a safe distance.</p>
+        <p><a href="https://www.charlottenc.gov/Animal-Care-and-Control/About-Us">Animal Care &amp; Control contact information</a></p>
+
+        <h2 class="section-heading">A cat that may be lost</h2>
+        <p>Check for a collar tag if the cat lets you approach. If you find no tag and can safely transport the cat, ask a veterinary clinic or a city microchip checkpoint to scan for a chip. File a found-pet report through Animal Care &amp; Control or call 311, and share a photo and the general location with neighbors.</p>
+        <p><a href="https://www.charlottenc.gov/Animal-Care-and-Control/Lost-Found/I-Found-a-Roaming-Pet">Charlotte’s found-pet reporting instructions</a></p>
+
+        <h2 class="section-heading">Kittens outdoors</h2>
+        <p>If the kittens look healthy and are in a safe spot, give their mother room to return. Watch from a distance and check again over the next few hours. Contact Animal Care &amp; Control if the kittens appear sick or injured, are in danger, or their mother has not returned after several hours.</p>
+        <p><a href="https://www.aspca.org/helping-people-pets/i-found-kittens-what-do-i-do">ASPCA guide to finding kittens outdoors</a></p>
+        <!-- Tutorial 9: Display the live clock and countdown controlled by the script below. -->
+        <section id="kitten-reminder" aria-labelledby="reminder-heading" hidden>
+            <div class="reminder-intro">
+                <h3 id="reminder-heading">Kitten check-in reminder</h3>
+                <p>Use this timer to remind yourself to look again from a distance. Keep this page open for the reminder.</p>
+                <p class="reminder-local-time">Local day and time <strong id="reminder-clock"></strong></p>
+            </div>
+            <div class="reminder-timer">
+                <p id="check-in-countdown">Timer ready.</p>
+                <label for="check-in-minutes">Check again in</label>
+                <select id="check-in-minutes">
+                    <option value="15">15 minutes</option>
+                    <option value="30" selected>30 minutes</option>
+                    <option value="60">1 hour</option>
+                </select>
+                <div class="reminder-actions">
+                    <button type="button" id="start-check-in">Start timer</button>
+                    <button type="button" id="cancel-check-in" disabled>Cancel timer</button>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-heading">Healthy community cats</h2>
+        <p>A flat tip on one ear often means a cat has already been spayed or neutered. If the cat is healthy and accustomed to life outdoors, leave it where it is. Ask a community cat program about trap-neuter-vaccinate-return (TNVR) if you regularly see an outdoor cat without an ear tip.</p>
+        <p><a href="https://www.charlottenc.gov/Animal-Care-and-Control/Clinic-Services/Community-Cats">Charlotte community cat resources</a></p>
+
+        <h2 class="section-heading">Ask a rescue for help</h2>
+        <p>Include where and when you saw the cat, a photo, what you observed, and the help you need. Tell the rescue whether you can provide transportation or temporary care, and confirm that it can help before bringing the cat in.</p>
+        <p><a href="rescues.html">Browse the rescue directory</a></p>
+    </div>
 </main>
     <footer>
     <!-- Tutorial 1: Include character references -->
-    <p>Copyright &copy; 2024 Queen City Cats. All rights reserved.</p>
+    <p>Copyright &copy; 2026 Queen City Cats. All rights reserved.</p>
     <p>Information notice: Listings reflect published information as of the date checked. Placement and appointments are not guaranteed.</p>
 </footer>
+    <script>
+        var clock = document.getElementById("reminder-clock");
+        var countdown = document.getElementById("check-in-countdown");
+        var cancelButton = document.getElementById("cancel-check-in");
+        var checkInTime = 0;
+
+        // Tutorial 9: Create a function that keeps track of the current day and time.
+        function updateReminderClock() {
+            var now = new Date();
+            clock.textContent = now.toDateString() + " " + now.toLocaleTimeString();
+            updateCountdown(now);
+        }
+
+        // Tutorial 9: Calculate and display a countdown to the next kitten check-in.
+        function updateCountdown(now) {
+            if (checkInTime === 0) {
+                return;
+            }
+
+            // Tutorial 9: Use Math methods to round the remaining time.
+            var secondsLeft = Math.ceil((checkInTime - now.getTime()) / 1000);
+            if (secondsLeft <= 0) {
+                checkInTime = 0;
+                cancelButton.disabled = true;
+                countdown.textContent = "Time to check on the kittens.";
+                // Tutorial 9: Send an alert when the countdown reaches zero.
+                alert("Time to check on the kittens from a distance.");
+                return;
+            }
+
+            var minutes = Math.floor(secondsLeft / 60);
+            var seconds = secondsLeft % 60;
+            // Tutorial 9: Convert the numbers to text for the timer display.
+            var secondsText = seconds.toString();
+            if (seconds < 10) {
+                secondsText = "0" + secondsText;
+            }
+            countdown.textContent = minutes.toString() + ":" + secondsText + " remaining";
+        }
+
+        document.getElementById("start-check-in").onclick = function () {
+            // Tutorial 9: Convert the selected minutes from text to a number.
+            var minutes = parseInt(document.getElementById("check-in-minutes").value, 10);
+            var now = new Date();
+            checkInTime = now.getTime() + minutes * 60 * 1000;
+            cancelButton.disabled = false;
+            updateCountdown(now);
+        };
+
+        cancelButton.onclick = function () {
+            checkInTime = 0;
+            cancelButton.disabled = true;
+            countdown.textContent = "Timer canceled.";
+        };
+
+        document.getElementById("kitten-reminder").hidden = false;
+        // Tutorial 9: Call the clock function when the page opens.
+        updateReminderClock();
+        // Tutorial 9: Run the clock and countdown updates once per second.
+        setInterval(updateReminderClock, 1000);
+    </script>
 </body> 
 </html> 

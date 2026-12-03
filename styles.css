@@ -6,7 +6,7 @@ html {
 body {
     margin: 0;
     color: #272524;
-    background-color: #f7f0e5;
+    background-color: #fff;
     line-height: 1.5;
 }
 
@@ -27,6 +27,10 @@ nav img {
 }
 
 /* Tutorial 2: Format backgrounds */
+nav.horizontal {
+    background-color: #f7f0e5;
+}
+
 .hero{
     height: 400px;
     display: flex;
@@ -52,19 +56,45 @@ nav img {
     color: #f7f0e5;
 }
 .rescue-card {
-    background-color: rgba(118, 159, 91, 0.1);
+    background-color: rgba(118, 159, 91, 0.6);
     border: 1px solid #ccc;
     padding: 20px;
 }
 
-.rescue-button {
-    display: inline-block;
-    padding: 10px 16px;
-    border: 1px solid #ccc;
-    background-color: rgba(118, 159, 91, 0.1);
-    color: #272524;
-    font-family: inherit;
-    font-size: 1em;
+.circle-pattern {
+    display: flow-root;
+    position: relative;
+    z-index: 0;
+}
+
+.rescue-directory {
+    background-color: rgba(118, 159, 91, 0.6);
+}
+
+.rescue-cards-section {
+    margin: 20px 0;
+    padding: 20px;
+}
+
+/* Fade the section pattern independently of its content. */
+.circle-pattern::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("images/lt-bg-circle-pattern-01.png");
+    background-size: 100% auto;
+    background-repeat: repeat-y;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.rescue-cards-section.circle-pattern::before {
+    opacity: 1;
+}
+
+.circle-pattern-subtle::before {
+    opacity: 0.3;
 }
 
 .contact-checklist {
@@ -181,4 +211,167 @@ a:active {
 nav.horizontal > ul > li > a:hover,
 nav.horizontal > ul > li > a:focus {
     background-color: rgba(118, 159, 91, 0.15);
+}
+
+/* Shared button styling for body links and form buttons. */
+main a,
+#correction-form button,
+#kitten-reminder button {
+    display: inline-block;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #272524;
+    border-radius: 12px;
+    background-color: #769f5b;
+    color: #272524;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+main a:hover,
+#correction-form button:hover {
+    background-color: rgba(118, 159, 91, 0.25);
+    color: #272524;
+}
+
+main a:focus {
+    outline: 2px solid #272524;
+    outline-offset: 3px;
+}
+
+main .rescue-card > a {
+    background-color: #e8d5b9;
+}
+
+main .rescue-card > a:hover {
+    text-decoration: underline;
+}
+
+/* Spicy Paprika button variation. */
+main a.button-orange,
+#correction-form button.button-orange {
+    background-color: #d6643e;
+}
+
+main a.button-orange:hover,
+#correction-form button.button-orange:hover {
+    background-color: rgba(214, 100, 62, 0.8);
+}
+
+/* Transparent button with a Linen outline and text. */
+main a.button-outline,
+#correction-form button.button-outline {
+    border-color: #f7f0e5;
+    background-color: transparent;
+    color: #f7f0e5;
+}
+
+main a.button-outline:hover,
+#correction-form button.button-outline:hover {
+    background-color: rgba(247, 240, 229, 0.12);
+    color: #f7f0e5;
+}
+
+main a.button-outline:focus,
+#correction-form button.button-outline:focus {
+    outline-color: #f7f0e5;
+}
+
+/* Apply the site's colors and typography to the kitten reminder. */
+#kitten-reminder {
+    margin: 24px 0 32px;
+    padding: 28px;
+    border-radius: 24px;
+    background-color: #28513e;
+    color: #f7f0e5;
+    font-size: 18px;
+}
+
+.reminder-intro h3 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.15;
+}
+
+.reminder-intro p {
+    margin: 12px 0 0;
+}
+
+.reminder-intro .reminder-local-time {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(247, 240, 229, 0.4);
+    font-size: 16px;
+}
+
+#reminder-clock {
+    display: block;
+    margin-top: 4px;
+    font-size: 18px;
+}
+
+.reminder-timer {
+    padding: 20px;
+    border-radius: 18px;
+    background-color: #f7f0e5;
+    color: #272524;
+}
+
+#check-in-countdown {
+    margin: 0 0 16px;
+    color: #28513e;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.reminder-timer label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+#check-in-minutes {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 12px;
+    border: 1px solid #335e4a;
+    border-radius: 12px;
+    background-color: #fff;
+    color: #272524;
+    font: inherit;
+}
+
+#kitten-reminder button {
+    border-color: #28513e;
+    background-color: #28513e;
+    color: #f7f0e5;
+    font-weight: bold;
+}
+
+#kitten-reminder button:hover {
+    background-color: #335e4a;
+}
+
+#kitten-reminder button#cancel-check-in {
+    background-color: transparent;
+    color: #28513e;
+}
+
+#kitten-reminder button#cancel-check-in:hover:enabled {
+    background-color: rgba(118, 159, 91, 0.25);
+}
+
+#kitten-reminder button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+#kitten-reminder button:focus,
+#check-in-minutes:focus {
+    outline: 3px solid #335e4a;
+    outline-offset: 3px;
 }

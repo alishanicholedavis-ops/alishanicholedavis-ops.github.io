@@ -75,16 +75,71 @@ a#navicon {
     text-align: left;
 }
 
+.found-cat-intro,
+.rescue-heading,
+.correction-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.rescue-heading h2,
+.correction-heading h2 {
+    margin: 0;
+    min-width: 0;
+}
+
+.found-cat-copy {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.found-cat-copy .section-heading {
+    margin-top: 0;
+}
+
+.kitten-image {
+    display: block;
+    flex-shrink: 0;
+    width: 240px;
+    max-width: 40%;
+    height: auto;
+}
+
+/* Lay out the reminder and wrap the buttons as space allows. */
+#kitten-reminder:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 24px;
+    align-items: center;
+}
+
+.reminder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.reminder-actions button {
+    flex: 1 1 auto;
+}
+
 /* Tutorial 5: Implement responsive design with @media */
 @media only screen and (max-width: 768px) {
-    .rescue-grid {
+    .rescue-grid,
+    #kitten-reminder:not([hidden]) {
         grid-template-columns: 1fr;
     }
 
-    .home-overview > section {
+    .home-overview {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .found-cat-intro {
+        width: 100%;
     }
 
     .contact-checklist {
@@ -104,6 +159,16 @@ a#navicon {
 }
 
 @media only screen and (max-width: 480px) {
+    #kitten-reminder,
+    .reminder-timer {
+        padding: 16px;
+    }
+
+    .reminder-intro h3,
+    #check-in-countdown {
+        font-size: 28px;
+    }
+
     footer {
         font-size: 0.63em;
         padding: 14px;

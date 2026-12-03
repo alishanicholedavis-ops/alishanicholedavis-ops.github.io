@@ -5,13 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Alisha Davis">
-    <meta name="description" content="Find cat rescues and community cat resources in Charlotte and surrounding areas.">
+    <meta name="description" content="Browse Charlotte-area rescues and check which animals they serve, their intake policies, and where to contact them.">
 
     <!-- Tutorial 1: Link to CSS files -->
     <link rel="stylesheet" href="https://use.typekit.net/uog5zar.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="layout.css">
-   <title>Rescues | Queen City Cats</title>
+    <title>Find a Rescue | Queen City Cats</title>
 </head>
 <body>  
     <!-- Tutorial 1: Include a navigation list with hypertext links -->
@@ -29,63 +29,166 @@
     </nav>
     <!-- Tutorial 1: Use sectioning, grouping, and text-level elements -->
     <div class="hero hero-orange">
-        <h1>Rescues</h1>
-        <p class="subtitle">How to use the directory and understand intake labels.</p>
+        <h1>Find a Rescue</h1>
+        <p class="subtitle">Compare local organizations by species served and intake policy.</p>
     </div>
-<main id="main-content" class="content" tabindex="-1">
-    <h2>Greater Charlotte metro organizations</h2>
-    <p>Rescue listings will be added here. The cards below are placeholders.</p>
-    <div class="rescue-grid">
-        <article class="rescue-card">
-            <h3>[Organization name 1]</h3>
-            <p>Location: [City or service area]</p>
-            <p>Species served: [Species]</p>
-            <p>Services provided: [Services]</p>
-            <p>Public requests: [Whether requests are accepted directly]</p>
-            <p>Intake restrictions: [Published restrictions]</p>
-            <p>Application process: [How to request help]</p>
-            <p>Website/contact: [Website URL or contact details]</p>
-            <p>Date checked: [Date]</p>
-            <!-- Replace with a linked anchor once the organization website URL is supplied. -->
-            <button type="button" class="rescue-button" disabled>Visit Website (URL pending)</button>
-        </article>
-        <article class="rescue-card">
-            <h3>[Organization name 2]</h3>
-            <p>Location: [City or service area]</p>
-            <p>Species served: [Species]</p>
-            <p>Services provided: [Services]</p>
-            <p>Public requests: [Whether requests are accepted directly]</p>
-            <p>Intake restrictions: [Published restrictions]</p>
-            <p>Application process: [How to request help]</p>
-            <p>Website/contact: [Website URL or contact details]</p>
-            <p>Date checked: [Date]</p>
-            <!-- Replace with a linked anchor once the organization website URL is supplied. -->
-            <button type="button" class="rescue-button" disabled>Visit Website (URL pending)</button>
-        </article>
-        <article class="rescue-card">
-            <h3>[Organization name 3]</h3>
-            <p>Location: [City or service area]</p>
-            <p>Species served: [Species]</p>
-            <p>Services provided: [Services]</p>
-            <p>Public requests: [Whether requests are accepted directly]</p>
-            <p>Intake restrictions: [Published restrictions]</p>
-            <p>Application process: [How to request help]</p>
-            <p>Website/contact: [Website URL or contact details]</p>
-            <p>Date checked: [Date]</p>
-            <!-- Replace with a linked anchor once the organization website URL is supplied. -->
-            <button type="button" class="rescue-button" disabled>Visit Website (URL pending)</button>
-        </article>
-    </div>
-<div class="status-key">
-    <p>Status key: Public requests accepted, shelter transfers only, intake paused, or intake information unavailable.</p></div>
-    <div class="correction-notice">
-    <p class="correction-notice">Did we miss something? Report outdated information.</p>
+<main id="main-content" class="rescue-directory" tabindex="-1">
+    <header>
+        <div class="content rescue-heading">
+            <img class="kitten-image" src="images/sleepy-siamese.png" alt="Sleepy kitten" width="240" height="240">
+            <h2>Charlotte-area rescue organizations</h2>
+        </div>
+    </header>
+    <div class="content">
+        <p>Check the species served first, then read the intake notes and follow the source link to confirm the organization’s current policy before transporting an animal.</p>
+        <div class="status-key">
+            <h3>Intake status guide</h3>
+            <ul>
+                <li><strong>No</strong> means public intake was closed or unavailable.</li>
+                <li><strong>Limited</strong> means the organization considers some requests based on policy and capacity.</li>
+                <li><strong>Not published</strong> means the organization had no published public intake policy.</li>
+                <li><strong>Limited / not published</strong> means the organization considers individual requests and has no published general surrender procedure.</li>
+            </ul>
+        </div>
+        <p id="rescue-count">12 organizations listed.</p>
+        <section class="rescue-cards-section circle-pattern" aria-label="Rescue listings">
+            <div class="rescue-grid">
+                <article class="rescue-card">
+                    <h3>Greater Charlotte SPCA</h3>
+                    <p><strong>Location</strong> Charlotte / Matthews area</p>
+                    <p><strong>Species served</strong> Cats and dogs</p>
+                    <p><strong>Organization type</strong> Private foster-based rescue</p>
+                    <p><strong>Intake status</strong> Not published</p>
+                    <p><strong>Intake notes</strong> No shelter facility; every animal must have a volunteer foster home. The website does not publish a general public-surrender procedure.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://www.charlottespca.org/" aria-label="View source for Greater Charlotte SPCA">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>Zach&#x27;s Rescue</h3>
+                    <p><strong>Location</strong> Charlotte, NC</p>
+                    <p><strong>Species served</strong> Cats and dogs; strong cat focus</p>
+                    <p><strong>Organization type</strong> Private foster-based rescue</p>
+                    <p><strong>Intake status</strong> Not published</p>
+                    <p><strong>Intake notes</strong> Current Petfinder activity confirms operation, but no published intake policy or guaranteed public-surrender route was located. Direct email review is required.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://www.petfinder.com/member/us/nc/charlotte/zachs-rescue-nc844/" aria-label="View source for Zach&#x27;s Rescue">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>Violet&#x27;s House Cat Rescue</h3>
+                    <p><strong>Location</strong> Charlotte, NC</p>
+                    <p><strong>Species served</strong> Cats and kittens</p>
+                    <p><strong>Organization type</strong> Private foster-based cat rescue</p>
+                    <p><strong>Intake status</strong> No</p>
+                    <p><strong>Intake notes</strong> Focuses on cats and kittens from rural high-kill shelters, especially neonatal and medical cases. Public posts state intake is closed until current adult cats are placed.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://violetshousecatrescue.org/" aria-label="View source for Violet&#x27;s House Cat Rescue">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>Sunkissed Acres Rescue</h3>
+                    <p><strong>Location</strong> Charlotte, NC</p>
+                    <p><strong>Species served</strong> Cats and kittens</p>
+                    <p><strong>Organization type</strong> Private cat rescue</p>
+                    <p><strong>Intake status</strong> Not published</p>
+                    <p><strong>Intake notes</strong> Active adoption presence, but no clear public-intake procedure or current capacity statement is published. Contact is required before assuming consideration.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://www.sunkissedkitties.org/" aria-label="View source for Sunkissed Acres Rescue">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>Catering to Cats &amp; Dogs</h3>
+                    <p><strong>Location</strong> Charlotte, NC</p>
+                    <p><strong>Species served</strong> Cats and dogs</p>
+                    <p><strong>Organization type</strong> Private foster-based rescue</p>
+                    <p><strong>Intake status</strong> Limited</p>
+                    <p><strong>Intake notes</strong> Publishes a pet-surrender service and accepts abandoned or surrendered animals, but has no facility. Intake therefore depends on foster and financial capacity.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://c2cnd.org/" aria-label="View source for Catering to Cats &amp; Dogs">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>You &amp; Me Furever</h3>
+                    <p><strong>Location</strong> Charlotte University area</p>
+                    <p><strong>Species served</strong> Dogs</p>
+                    <p><strong>Organization type</strong> Private foster-based dog rescue</p>
+                    <p><strong>Intake status</strong> Not published</p>
+                    <p><strong>Intake notes</strong> Canine rescue. No useful intake path for a cat regardless of available space.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://www.adoptapet.com/shelter/203904-you-me-furever-charlotte-north-carolina" aria-label="View source for You &amp; Me Furever">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>Forever Feline Friends</h3>
+                    <p><strong>Location</strong> Charlotte, NC</p>
+                    <p><strong>Species served</strong> Cats</p>
+                    <p><strong>Organization type</strong> Small private foster-based cat rescue</p>
+                    <p><strong>Intake status</strong> Not published</p>
+                    <p><strong>Intake notes</strong> Current local activity is visible, but no formal public-intake procedure or capacity commitment is published. Direct contact is necessary.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://www.facebook.com/p/Forever-Feline-Friends-100038914456527/" aria-label="View source for Forever Feline Friends">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>Kitty Angels Rescue</h3>
+                    <p><strong>Location</strong> Charlotte, NC</p>
+                    <p><strong>Species served</strong> Cats and kittens</p>
+                    <p><strong>Organization type</strong> Private foster-home network</p>
+                    <p><strong>Intake status</strong> Not published</p>
+                    <p><strong>Intake notes</strong> A current Petfinder profile exists, but there is no clear local official website or published intake policy. Email-only outreach may be required.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://www.petfinder.com/member/us/nc/charlotte/kitty-angels-rescue-nc941/" aria-label="View source for Kitty Angels Rescue">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>Elsa&#x27;s Pride, Inc.</h3>
+                    <p><strong>Location</strong> Charlotte, NC</p>
+                    <p><strong>Species served</strong> Cats and dogs</p>
+                    <p><strong>Organization type</strong> Private foster-based rescue</p>
+                    <p><strong>Intake status</strong> Limited / not published</p>
+                    <p><strong>Intake notes</strong> Currently lists adoptable animals, but publishes no general surrender procedure or guarantee. Direct evaluation by email is required.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://www.petfinder.com/member/us/nc/charlotte/elsas-pride-inc-nc937/" aria-label="View source for Elsa&#x27;s Pride, Inc.">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>Carolina P.A.W.S.</h3>
+                    <p><strong>Location</strong> Greater Charlotte area</p>
+                    <p><strong>Species served</strong> Cats and dogs</p>
+                    <p><strong>Organization type</strong> Private volunteer foster-based rescue</p>
+                    <p><strong>Intake status</strong> Not published</p>
+                    <p><strong>Intake notes</strong> Rescues street, shelter and abuse cases, but publishes adoption and foster forms rather than an open public-surrender process. Acceptance is discretionary and foster-dependent.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://www.carolinapaws.com/" aria-label="View source for Carolina P.A.W.S.">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>Windsor Kittens</h3>
+                    <p><strong>Location</strong> East Charlotte, NC</p>
+                    <p><strong>Species served</strong> Cats and kittens</p>
+                    <p><strong>Organization type</strong> Private foster-based cat rescue / TNR</p>
+                    <p><strong>Intake status</strong> No</p>
+                    <p><strong>Intake notes</strong> Explicitly does not accept direct public intake requests. Intake is handled only through its TNR team and regional shelter partners.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://www.windsorkittens.org/" aria-label="View source for Windsor Kittens">View source</a>
+                </article>
+                <article class="rescue-card">
+                    <h3>Kal&#x27;s Pals Animal Rescue</h3>
+                    <p><strong>Location</strong> Charlotte, NC</p>
+                    <p><strong>Species served</strong> Primarily dogs; other animals considered</p>
+                    <p><strong>Organization type</strong> Private foster-based rescue</p>
+                    <p><strong>Intake status</strong> Limited</p>
+                    <p><strong>Intake notes</strong> States that it helps animals pulled from shelters, surrendered by owners or found as strays, but does not promise open intake. Current emphasis is heavily canine.</p>
+                    <p><strong>Date checked</strong> 2026-09-14</p>
+                    <a href="https://kalspals.org/" aria-label="View source for Kal&#x27;s Pals Animal Rescue">View source</a>
+                </article>
+            </div>
+        </section>
+        <div class="correction-notice">
+            <p>Spotted outdated information? <a href="about.html#correction-heading">Prepare a directory correction</a></p>
+        </div>
     </div>
 </main>
     <footer>
         <!-- Tutorial 1: Include character references -->
-        <p>Copyright &copy; 2024 Queen City Cats. All rights reserved.</p>
+        <p>Copyright &copy; 2026 Queen City Cats. All rights reserved.</p>
         <p>Information notice: Listings reflect published information as of the date checked. Placement and appointments are not guaranteed.</p>
     </footer>
+    <script>
+        // Tutorial 9: Count the rescue cards and show the total above the directory.
+        var rescueCards = document.getElementsByClassName("rescue-card");
+        document.getElementById("rescue-count").textContent = rescueCards.length + " organizations listed.";
+    </script>
 </body>
 </html>

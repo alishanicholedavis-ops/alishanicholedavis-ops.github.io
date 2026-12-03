@@ -5,12 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Alisha Davis">
-    <meta name="description" content="Find cat rescues and community cat resources in Charlotte and surrounding areas.">
+    <meta name="description" content="Learn who maintains Queen City Cats and prepare a correction for the Charlotte-area rescue directory.">
 
     <!-- Tutorial 1: Link to CSS files -->
     <link rel="stylesheet" href="https://use.typekit.net/uog5zar.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="layout.css">
+    <!-- Tutorial 7: Link the form layout and focus validation styles. -->
+    <link rel="stylesheet" href="forms.css">
 
     <title>About Us | Queen City Cats</title>
 </head>
@@ -32,13 +34,189 @@
     <main id="main-content" tabindex="-1">
     <div class="hero hero-orange">
         <h1>About Us</h1>
-        <p class="subtitle">A guide to cat assistance in Charlotte and surrounding communities.</p>
+        <p class="subtitle">An independent guide to finding help for cats in the Charlotte area.</p>
+    </div>
+    <div class="circle-pattern circle-pattern-subtle">
+        <section class="content correction-section" aria-labelledby="correction-heading">
+            <h2 class="section-heading">About Queen City Cats</h2>
+            <p>Alisha Davis created Queen City Cats to help Charlotte-area residents decide what to do when they find a cat and identify local organizations that may be able to help. The directory uses public sources and shows the date each listing was checked. Confirm services and intake directly with the organization before making plans.</p>
+            <div class="correction-heading">
+                <img class="kitten-image" src="images/laying-kitten.png" alt="Kitten lying down">
+                <h2 id="correction-heading" class="section-heading">Help keep our directory current</h2>
+            </div>
+            <p id="correction-help">If a listing has an outdated link or intake policy, use this form to prepare a correction you can copy and share. The organization name, correction type, and correction details are required.</p>
+
+            <!-- Tutorial 7: Create a form with multiple fieldsets and legends. -->
+            <form id="correction-form" aria-describedby="correction-help">
+                <fieldset>
+                    <legend>Required listing details</legend>
+                    <div class="form-field">
+                        <!-- Tutorial 7: Add a text input and connect it to a datalist. -->
+                        <!-- Tutorial 7: Validate the name with pattern, minlength, maxlength, and required. -->
+                        <label for="organization-name">Organization name</label>
+                        <input type="text" id="organization-name" name="organizationName" list="organization-names"
+                               pattern="\s*\S.*\S\s*" title="Enter at least two non-space characters."
+                               minlength="2" maxlength="150" required>
+                        <datalist id="organization-names">
+                            <option value="Greater Charlotte SPCA">
+                            <option value="Zach's Rescue">
+                            <option value="Violet's House Cat Rescue">
+                            <option value="Sunkissed Acres Rescue">
+                            <option value="Catering to Cats &amp; Dogs">
+                            <option value="You &amp; Me Furever">
+                            <option value="Forever Feline Friends">
+                            <option value="Kitty Angels Rescue">
+                            <option value="Elsa's Pride, Inc.">
+                            <option value="Carolina P.A.W.S.">
+                            <option value="Windsor Kittens">
+                            <option value="Kal's Pals Animal Rescue">
+                        </datalist>
+                    </div>
+
+                    <div class="form-field">
+                        <!-- Tutorial 7: Create a required selection list. -->
+                        <label for="correction-type">What needs updating?</label>
+                        <select id="correction-type" name="correctionType" required>
+                            <option value="">Choose a correction type</option>
+                            <option>Contact details or website</option>
+                            <option>Intake status</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <!-- Tutorial 7: Create a required text area with a maximum length and format it in forms.css. -->
+                        <label for="correction-details">Correction details</label>
+                        <textarea id="correction-details" name="correctionDetails" rows="6" maxlength="2000" required></textarea>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Optional verification details</legend>
+                    <div class="form-field">
+                        <!-- Tutorial 7: Include a date and time input. -->
+                        <label for="verified-at">When did you confirm it?</label>
+                        <input type="datetime-local" id="verified-at" name="verifiedAt">
+                    </div>
+
+                    <!-- Tutorial 7: Use radio buttons to choose one answer. -->
+                    <fieldset class="form-options">
+                        <legend>Duration of the change</legend>
+                        <label><input type="radio" name="changeDuration" value="Temporary"> Temporary</label>
+                        <label><input type="radio" name="changeDuration" value="Ongoing"> Ongoing</label>
+                        <label><input type="radio" name="changeDuration" value="Unknown" checked> Unknown</label>
+                    </fieldset>
+
+                    <!-- Tutorial 7: Use check boxes to allow more than one answer. -->
+                    <fieldset class="form-options">
+                        <legend>Sources you checked</legend>
+                        <label><input type="checkbox" name="verificationSource" value="Organization website or social page"> Organization website or social page</label>
+                        <label><input type="checkbox" name="verificationSource" value="Direct contact with the organization"> Direct contact with the organization</label>
+                        <label><input type="checkbox" name="verificationSource" value="Public directory or profile"> Public directory or profile</label>
+                    </fieldset>
+
+                    <div class="form-field">
+                        <!-- Tutorial 7: Use a number input with min and step as a spinner. -->
+                        <label for="source-count">Number of sources checked</label>
+                        <input type="number" id="source-count" name="sourceCount" min="1" step="1">
+                    </div>
+
+                    <div class="form-field">
+                        <!-- Tutorial 7: Use a range slider with bounds and an initial value. -->
+                        <label for="correction-confidence">Confidence (1 low, 5 high)</label>
+                        <input type="range" id="correction-confidence" name="correctionConfidence" min="1" max="5" step="1" value="3">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Optional contact details</legend>
+                    <div class="form-field">
+                        <label for="reporter-name">Name</label>
+                        <input type="text" id="reporter-name" name="reporterName" autocomplete="name" maxlength="100">
+                    </div>
+
+                    <div class="form-field">
+                        <!-- Tutorial 7: Use email to show an email keyboard on mobile. -->
+                        <label for="reporter-email">Email</label>
+                        <input type="email" id="reporter-email" name="reporterEmail" autocomplete="email" maxlength="254">
+                    </div>
+                </fieldset>
+
+                <!-- Tutorial 7: Include submit and reset buttons. -->
+                <div class="form-actions">
+                    <button id="prepare-correction" type="submit" disabled>Prepare correction</button>
+                    <button type="reset">Clear form</button>
+                </div>
+                <div id="correction-result" class="form-field" hidden>
+                    <label for="correction-report">Copy your correction</label>
+                    <textarea id="correction-report" rows="8" readonly></textarea>
+                </div>
+            </form>
+            <noscript><p>To prepare a correction by hand, write down the organization name, what changed, and how you confirmed it.</p></noscript>
+        </section>
     </div>
     </main>
     <footer>
         <!-- Tutorial 1: Include character references -->
-        <p>Copyright &copy; 2024 Queen City Cats. All rights reserved.</p>
+        <p>Copyright &copy; 2026 Queen City Cats. All rights reserved.</p>
         <p>Information notice: Listings reflect published information as of the date checked. Placement and appointments are not guaranteed.</p>
     </footer>
+    <script>
+        // Format the copyable report after the browser validates the HTML form.
+        (function () {
+            var form = document.getElementById("correction-form");
+            var result = document.getElementById("correction-result");
+            var report = document.getElementById("correction-report");
+
+            form.onsubmit = function () {
+                var fields = form.elements;
+                var sources = fields.verificationSource;
+                var checkedSources = "";
+                var reportText = "Queen City Cats directory correction\n\n" +
+                    "Organization: " + fields.organizationName.value + "\n" +
+                    "Update: " + fields.correctionType.value + "\n\n" +
+                    fields.correctionDetails.value + "\n\n" +
+                    "Duration: " + fields.changeDuration.value + "\n" +
+                    "Confidence: " + fields.correctionConfidence.value + "/5";
+
+                if (fields.verifiedAt.value) {
+                    reportText += "\nConfirmed (local date and time): " + fields.verifiedAt.value.replace("T", " ");
+                }
+                if (fields.sourceCount.value) {
+                    reportText += "\nNumber of sources checked: " + fields.sourceCount.value;
+                }
+                for (var i = 0; i < sources.length; i++) {
+                    if (sources[i].checked) {
+                        checkedSources += "\n- " + sources[i].value;
+                    }
+                }
+                if (checkedSources) {
+                    reportText += "\nSources checked:" + checkedSources;
+                }
+                if (fields.reporterName.value) {
+                    reportText += "\n\nName: " + fields.reporterName.value;
+                }
+                if (fields.reporterEmail.value) {
+                    reportText += "\n\nReply email: " + fields.reporterEmail.value;
+                }
+
+                report.value = reportText;
+                result.hidden = false;
+                report.focus();
+                return false;
+            };
+
+            form.oninput = function () {
+                result.hidden = true;
+            };
+
+            form.onreset = function () {
+                result.hidden = true;
+                report.value = "";
+            };
+
+            document.getElementById("prepare-correction").disabled = false;
+        }());
+    </script>
 </body>
 </html>

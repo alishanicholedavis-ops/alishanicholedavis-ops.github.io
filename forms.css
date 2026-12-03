@@ -1,0 +1,140 @@
+/* Tutorial 7: Form layout, legends, controls, buttons, and validation. */
+.correction-section {
+    max-width: 900px;
+}
+
+#correction-form {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 20px;
+    margin: 24px 0;
+}
+
+/* Tutorial 7: Format the main fieldsets and their legends. */
+#correction-form > fieldset {
+    flex: 1 1 300px;
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+    border: 20px solid #f7f0e5;
+    border-radius: 40px;
+    background-color: #f7f0e5;
+    background-image: url("images/hero-bg-green.svg");
+    background-size: cover;
+    background-position: center;
+    background-clip: padding-box;
+}
+
+#correction-form legend {
+    padding: 0 8px;
+    font-family: espiritu, sans-serif;
+    font-size: 1.4em;
+}
+
+#correction-form .form-field {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+/* Keep the label visible inside the field, above the entered value. */
+#correction-form .form-field > label {
+    position: absolute;
+    top: 7px;
+    left: 12px;
+    color: #272524;
+    font-size: 0.8em;
+    line-height: 1.2;
+}
+
+#correction-form .form-field input,
+#correction-form select,
+#correction-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 64px;
+    padding: 28px 12px 10px;
+    border: 1px solid rgba(39, 37, 36, 0.5);
+    border-radius: 12px;
+    background-color: #f7f0e5;
+    color: #272524;
+    font: inherit;
+}
+
+#correction-form fieldset > :last-child {
+    margin-bottom: 0;
+}
+
+/* Tutorial 7: Format the text area and allow vertical resizing. */
+#correction-form textarea {
+    resize: vertical;
+}
+
+#correction-form .form-options {
+    margin: 0 0 16px;
+    padding: 8px 12px;
+    border: 1px solid rgba(39, 37, 36, 0.5);
+    border-radius: 12px;
+    background-color: #f7f0e5;
+}
+
+#correction-form .form-options legend {
+    font: inherit;
+    font-size: 0.9em;
+}
+
+#correction-form .form-options label {
+    display: block;
+    margin: 4px 0;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+#correction-form button[type="reset"] {
+    background-color: #f7f0e5;
+}
+
+#correction-form button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+#correction-form input:focus,
+#correction-form select:focus,
+#correction-form textarea:focus,
+#correction-form button:focus {
+    outline: 2px solid #272524;
+    outline-offset: 3px;
+}
+
+/* Tutorial 7: Use :focus with :valid and :invalid to format the active control. */
+#correction-form input:focus:valid,
+#correction-form select:focus:valid,
+#correction-form textarea:focus:valid {
+    outline-color: #335e4a;
+}
+
+#correction-form input:focus:invalid,
+#correction-form select:focus:invalid,
+#correction-form textarea:focus:invalid {
+    outline-color: #a63f22;
+}
+
+#correction-result {
+    width: 100%;
+    margin: 0;
+}
+
+@media only screen and (max-width: 480px) {
+    #correction-form {
+        gap: 16px;
+    }
+
+    #correction-form > fieldset {
+        padding: 16px;
+    }
+}
